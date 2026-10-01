@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { createWorkouts, getWorkoutById, getWorkouts, updateWorkouts } from "~/controllers";
-import { authorizationMiddleware, createWorkoutValidator, updateWorkoutValidator, } from "~/middleware";
+import { authorizationMiddleware, createWorkoutValidator, updateWorkoutValidator } from "~/middleware";
 import { validateData } from "~/middleware/validation.middleware";
 
 const workoutRouter = Router();

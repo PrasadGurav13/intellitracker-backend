@@ -55,6 +55,7 @@ model Exercise {
 
 
   workoutExercises WorkoutExercise[]
+  goals Goal[]
 }
 
 model WorkoutExercise {
@@ -87,6 +88,7 @@ model Goal {
   completed   Boolean @default(false)
   isDeleted Boolean  @default(false)
   user        User    @relation(fields: [userId], references: [id])
+  exercise      Exercise? @relation(fields: [exerciseId], references: [id])
 }
 
 enum GoalType {
