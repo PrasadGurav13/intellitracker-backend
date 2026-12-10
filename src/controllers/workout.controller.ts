@@ -9,8 +9,27 @@ export const getWorkouts = catchAsync(async (req: authRequest, res: Response) =>
     
     const workouts = await prisma.workout.findMany({
         where: {
-            userId: userId
-        }
+            userId: userId,
+            isDeleted: false,
+        },
+        orderBy: {
+            date: 'desc',
+        },
+        include: {
+            exercises: {
+                where: {
+                    isDeleted: false,
+                },
+                include: {
+                    exercise: true,
+                    sets: {
+                        where: {
+                            isDeleted: false,
+                        },
+                    },
+                },
+            },
+        },
     });
     res.status(200).json({
         success: true,
@@ -29,13 +48,13 @@ export const getWorkoutById = catchAsync(async (req: authRequest, res: Response)
             exercises: {
                 where: {
                     isDeleted: false
-                }
-            },
-            include: {
-                exercise: true,
-                sets: {
-                    where: {                        
-                        isDeleted: false
+                },
+                include: {
+                    exercise: true,
+                    sets: {
+                        where: {
+                            isDeleted: false
+                        }
                     }
                 }
             }

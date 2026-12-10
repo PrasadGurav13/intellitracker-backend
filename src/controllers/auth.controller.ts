@@ -1,7 +1,7 @@
 import {prisma} from '../utils/prisma.util'
 import bcrypt from 'bcrypt'
 import {NextFunction, Request, Response} from 'express'
-import { createUser, validateUser } from '~/services/auth.service';
+import { createUser, requestPasswordReset, resetPassword, validateUser } from '~/services/auth.service';
 import { catchAsync } from '~/utils/catchAsync.util';
 import { generateToken } from '~/utils/jwt.util';
 
@@ -27,5 +27,25 @@ export const loginController = catchAsync(async (req: Request, res: Response) =>
     return res.json({
         token,
         userData
+    });
+});
+
+export const forgotPasswordController = catchAsync(async (req: Request, res: Response) => {
+    const { email } = req.body;
+    const result = await requestPasswordReset(email);
+
+    // TODO: Send reset instructions via email provider when configured
+    return res.json({
+        message: "If an account with that email exists, password reset instructions have been sent.",
+        ...(process.env.NODE_ENV !== "production" && result ? { resetToken: result.resetToken } : {}),
+    });
+});
+
+export const resetPasswordController = catchAsync(async (req: Request, res: Response) => {
+    const { token, newPassword } = req.body;
+    await resetPassword(token, newPassword);
+
+    return res.json({
+        message: "Password has been reset successfully.",
     });
 });

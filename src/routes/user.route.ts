@@ -7,7 +7,7 @@ const userRouter = Router();
 
 userRouter.use(authorizationMiddleware);
 
-userRouter.get("/me", validateData(getUserValidator), getUser );
+userRouter.get("/me", getUser );
 
 userRouter.patch("/me", validateData(updateUserValidator), updateUser);
 
