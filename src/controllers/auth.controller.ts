@@ -22,7 +22,7 @@ export const loginController = catchAsync(async (req: Request, res: Response) =>
     const usermail = email.trim().toLowerCase();
 
     const userData = await validateUser(usermail, password);
-    const token = generateToken(userData, '30d');
+    const token = await generateToken(userData, '30d');
 
     return res.json({
         token,
