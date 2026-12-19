@@ -1,5 +1,13 @@
 import "dotenv/config";
-import app from "./app";
+import { register } from "tsconfig-paths";
+
+register({
+  baseUrl: __dirname,
+  paths: { "~/*": ["./*"] },
+});
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const app = require("./app").default;
 
 const PORT = process.env.PORT || 4000;
 
