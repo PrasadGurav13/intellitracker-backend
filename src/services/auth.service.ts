@@ -20,7 +20,7 @@ export const createUser = async (data: User) => {
     const hashedPassword = bcrypt.hashSync(data.password, 10);
 
     return await prisma.user.create({
-        data: { ...data, password: hashedPassword },
+        data: { ...data, lastName: data.lastName ?? "", password: hashedPassword },
         select: {
             id: true,
             email: true,
